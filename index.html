@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251c">
+  <meta name="description" content="JAGGERYWORLD - Traditional Gud and Shakkar. Sweetness You Can Trust.">
+  <title>JAGGERYWORLD | Sweetness You Can Trust</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-strip">
+    TRADITIONAL TASTE • QUALITY YOU CAN TRUST
+  </div>
+
+  <header class="header">
+    <a class="brand" href="#">
+      <span class="brand-icon">J</span>
+      <span>
+        <strong>JAGGERYWORLD</strong>
+        <small>Sweetness You Can Trust.</small>
+      </span>
+    </a>
+
+    <a href="#cart" class="cart-link">
+      <span>My Cart</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">THE TASTE OF TRADITION</span>
+        <h1>Bring Home<br><em>Natural Sweetness.</em></h1>
+        <p>Discover the traditional taste of Gud and Shakkar, made for your everyday moments.</p>
+        <a href="#collection" class="gold-button">Explore Collection <span>→</span></a>
+      </div>
+      <div class="hero-decoration">
+        <div class="hero-circle">
+          <span>J</span>
+          <small>PURE TASTE<br>PURE TRADITION</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-row">
+      <div>✦ Traditional Taste</div>
+      <div>✦ Easy Ordering</div>
+      <div>✦ Cash on Delivery</div>
+    </section>
+
+    <section class="collection section" id="collection">
+      <div class="section-heading">
+        <span class="eyebrow">OUR PRODUCTS</span>
+        <h2>The Collection</h2>
+        <p>Choose your favourite sweetness and select the weight you need.</p>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="order-section section" id="cart">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h2>Your Shopping Cart</h2>
+      </div>
+
+      <div class="cart-panel">
+        <div id="cartItems">
+          <div class="empty-cart">Your cart is waiting for something sweet.</div>
+        </div>
+
+        <div class="bill">
+          <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <div><span>Delivery + Packaging</span><strong>₹20</strong></div>
+          <div class="grand-total"><span>Total Amount</span><strong id="total">₹0</strong></div>
+          <p class="bill-note">₹20 delivery and packaging charge applies once per order.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="checkout section">
+      <div class="section-heading">
+        <span class="eyebrow">ALMOST THERE</span>
+        <h2>Delivery Details</h2>
+        <p>Enter your details so we can prepare your order.</p>
+      </div>
+
+      <div class="checkout-panel">
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="customerName">Full Name *</label>
+              <input id="customerName" type="text" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Mobile Number *</label>
+              <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
+            </div>
+
+            <div class="field">
+              <label for="pincode">PIN Code *</label>
+              <input id="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" required>
+            </div>
+
+            <div class="field full">
+              <label for="address">Complete Address *</label>
+              <textarea id="address" rows="3" placeholder="House number, street, area..." required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="city">City / Village *</label>
+              <input id="city" type="text" placeholder="City or village" required>
+            </div>
+
+            <div class="field">
+              <label for="landmark">Landmark (Optional)</label>
+              <input id="landmark" type="text" placeholder="Nearby landmark">
+            </div>
+          </div>
+
+          <div class="location-box">
+            <div>
+              <strong>Share delivery location</strong>
+              <p id="locationStatus">Optional: share your location to help with delivery.</p>
+            </div>
+            <button type="button" class="outline-button" id="locationBtn">◎ Share Location</button>
+          </div>
+
+          <div class="payment-box">
+            <span class="payment-icon">₹</span>
+            <div>
+              <strong>Cash on Delivery</strong>
+              <p>Pay when your order is delivered.</p>
+            </div>
+            <span class="cod-tag">COD</span>
+          </div>
+
+          <button type="submit" class="place-order">
+            Place Order on WhatsApp <span>→</span>
+          </button>
+          <p class="secure-note">Your order details will open in WhatsApp for confirmation.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">JAGGERYWORLD</div>
+    <p>Sweetness You Can Trust.</p>
+    <p class="footer-small">Traditional Gud & Shakkar</p>
+    <div class="footer-bottom">© 2026 JAGGERYWORLD. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
