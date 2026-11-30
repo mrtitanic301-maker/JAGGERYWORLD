@@ -1,15 +1,15 @@
 
-const WHATSAPP_NUMBER = "917455847378"; // Apna WhatsApp number yahan daalna
+const WHATSAPP_NUMBER = "917455847378";
 const DELIVERY_CHARGE = 20;
-const PRICE_PER_KG = 280;
+const PRICE_PER_KG = 76;
 
-// 1 KG se 100 KG tak automatic weight options
+// SUPABASE CONFIGURATION
+const SUPABASE_URL = "https://bnemfejgihjiaezcplcp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uYpeHoRgfWPjswRc344Nog_EFkR9iXw";
+
 const weights = Array.from({ length: 100 }, (_, index) => {
   const kg = index + 1;
-  return {
-    label: `${kg} KG`,
-    kg: kg
-  };
+  return { label: `${kg} KG`, kg };
 });
 
 const products = [
@@ -52,12 +52,9 @@ function renderProducts() {
   productGrid.innerHTML = products.map(product => `
     <article class="product-card">
       <div class="product-image">
-        <img
-          src="${product.image}"
-          alt="${product.name}"
+        <img src="${product.image}" alt="${product.name}"
           loading="lazy"
-          onerror="this.onerror=null; this.style.display='none';"
-        >
+          onerror="this.onerror=null; this.style.display='none';">
         <span class="product-label">${product.category}</span>
       </div>
 
@@ -162,16 +159,15 @@ function renderCart() {
 
         <div class="cart-item-right">
           <strong>${money(item.price * item.quantity)}</strong>
-
           <div>
-            <button class="remove-button" onclick="changeQuantity(${index}, -1)">−</button>
+            <button class="remove-button"
+              onclick="changeQuantity(${index}, -1)">−</button>
             <strong>${item.quantity}</strong>
-            <button class="remove-button" onclick="changeQuantity(${index}, 1)">+</button>
+            <button class="remove-button"
+              onclick="changeQuantity(${index}, 1)">+</button>
           </div>
-
-          <button class="remove-button" onclick="removeItem(${index})">
-            Remove
-          </button>
+          <button class="remove-button"
+            onclick="removeItem(${index})">Remove</button>
         </div>
       </div>
     `).join("");
@@ -184,12 +180,13 @@ function renderCart() {
   document.getElementById("total").textContent = money(total);
 }
 
-// Customer location
+// CUSTOMER LOCATION
 document.getElementById("locationBtn").addEventListener("click", () => {
   const status = document.getElementById("locationStatus");
 
   if (!navigator.geolocation) {
-    status.textContent = "Location sharing is not supported by this browser.";
+    status.textContent =
+      "Location sharing is not supported by this browser.";
     return;
   }
 
@@ -218,7 +215,7 @@ document.getElementById("locationBtn").addEventListener("click", () => {
   );
 });
 
-// WhatsApp order
+// WHATSAPP ORDER
 document.getElementById("orderForm").addEventListener("submit", event => {
   event.preventDefault();
 
@@ -254,7 +251,6 @@ document.getElementById("orderForm").addEventListener("submit", event => {
 
   let message = `*NEW ORDER - JAGGERYWORLD*\n`;
   message += `Sweetness You Can Trust.\n\n`;
-
   message += `*CUSTOMER DETAILS*\n`;
   message += `Name: ${name}\n`;
   message += `Mobile: ${phone}\n`;
@@ -262,10 +258,7 @@ document.getElementById("orderForm").addEventListener("submit", event => {
   message += `City/Village: ${city}\n`;
   message += `PIN Code: ${pincode}\n`;
 
-  if (landmark) {
-    message += `Landmark: ${landmark}\n`;
-  }
-
+  if (landmark) message += `Landmark: ${landmark}\n`;
   if (customerLocation) {
     message += `Google Maps Location: ${customerLocation}\n`;
   }
@@ -291,5 +284,207 @@ document.getElementById("orderForm").addEventListener("submit", event => {
   window.open(whatsappURL, "_blank");
 });
 
+// ======================================
+// JAGGERYWORLD CUSTOMER REVIEWS SYSTEM
+// ======================================
+
+const reviewsList = document.getElementById("reviewsList");
+const reviewsSummary = document.getElementById("reviewsSummary");
+const reviewForm = document.getElementById("reviewForm");
+const reviewStatus = document.getElementById("reviewStatus");
+const reviewRatingInput = document.getElementById("reviewRating");
+const starButtons = document.querySelectorAll("#starPicker button");
+
+function supabaseHeaders(extra = {}) {
+  return {
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${SUPABASE_KEY}`,
+    ...extra
+  };
+}
+
+function addReviewText(parent, className, text) {
+  const element = document.createElement("div");
+  element.className = className;
+  element.textContent = text;
+  parent.appendChild(element);
+}
+
+function renderReviews(reviews) {
+  reviewsList.replaceChildren();
+
+  if (!reviews.length) {
+    addReviewText(
+      reviewsList,
+      "review-message",
+      "No approved reviews yet. Be the first to share your experience!"
+    );
+    reviewsSummary.textContent = "No ratings yet";
+    return;
+  }
+
+  const average =
+    reviews.reduce((sum, review) => sum + review.rating, 0) /
+    reviews.length;
+
+  reviewsSummary.textContent =
+    `★ ${average.toFixed(1)} out of 5 | ${reviews.length} approved review(s)`;
+
+  reviews.forEach(review => {
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const top = document.createElement("div");
+    top.className = "review-card-top";
+
+    const customerInfo = document.createElement("div");
+
+    addReviewText(customerInfo, "review-customer", review.customer_name);
+    addReviewText(customerInfo, "review-product", review.product_name);
+
+    const stars = document.createElement("div");
+    stars.className = "review-stars";
+    stars.textContent =
+      "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+    stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
+
+    top.append(customerInfo, stars);
+    card.appendChild(top);
+
+    addReviewText(card, "review-comment", review.review_text);
+
+    const date = new Date(review.created_at);
+    if (!Number.isNaN(date.getTime())) {
+      addReviewText(
+        card,
+        "review-date",
+        date.toLocaleDateString("en-IN")
+      );
+    }
+
+    reviewsList.appendChild(card);
+  });
+}
+
+async function loadReviews() {
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/customer_reviews?select=id,customer_name,product_name,rating,review_text,created_at&is_approved=eq.true&order=created_at.desc`,
+      {
+        method: "GET",
+        headers: supabaseHeaders()
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load reviews.");
+    }
+
+    const reviews = await response.json();
+    renderReviews(reviews);
+  } catch (error) {
+    reviewsSummary.textContent = "Reviews are temporarily unavailable.";
+    reviewsList.replaceChildren();
+    addReviewText(
+      reviewsList,
+      "review-message",
+      "Unable to load reviews right now. Please try again later."
+    );
+    console.error("Reviews loading error:", error);
+  }
+}
+
+// STAR RATING PICKER
+starButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const rating = Number(button.dataset.rating);
+    reviewRatingInput.value = rating;
+
+    starButtons.forEach(star => {
+      star.classList.toggle(
+        "active",
+        Number(star.dataset.rating) <= rating
+      );
+    });
+  });
+});
+
+// SUBMIT CUSTOMER REVIEW
+reviewForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const customerName =
+    document.getElementById("reviewName").value.trim();
+  const productName =
+    document.getElementById("reviewProduct").value;
+  const rating = Number(reviewRatingInput.value);
+  const reviewText =
+    document.getElementById("reviewText").value.trim();
+
+  if (!customerName || !productName || !reviewText) {
+    reviewStatus.textContent = "Please complete all review fields.";
+    return;
+  }
+
+  if (rating < 1 || rating > 5) {
+    reviewStatus.textContent = "Please select a star rating.";
+    return;
+  }
+
+  if (customerName.length > 60 || reviewText.length > 1000) {
+    reviewStatus.textContent = "Please shorten your review.";
+    return;
+  }
+
+  const submitButton =
+    reviewForm.querySelector(".submit-review-button");
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+  reviewStatus.textContent = "";
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/customer_reviews`,
+      {
+        method: "POST",
+        headers: supabaseHeaders({
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        }),
+        body: JSON.stringify({
+          customer_name: customerName,
+          product_name: productName,
+          rating: rating,
+          review_text: reviewText,
+          is_approved: false
+        })
+      }
+    );
+
+    if (!response.ok) {
+      const errorDetails = await response.text();
+      console.error("Supabase submission error:", errorDetails);
+      throw new Error("Review could not be submitted.");
+    }
+
+    reviewForm.reset();
+    reviewRatingInput.value = "0";
+    starButtons.forEach(star => star.classList.remove("active"));
+
+    reviewStatus.textContent =
+      "Thank you! Your review has been submitted and is waiting for approval.";
+  } catch (error) {
+    reviewStatus.textContent =
+      "Sorry, review submission failed. Please try again.";
+    console.error("Review submission error:", error);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Review";
+  }
+});
+
+// INITIALIZE WEBSITE
 renderProducts();
 renderCart();
+loadReviews();

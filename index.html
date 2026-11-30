@@ -152,6 +152,74 @@
         </form>
       </div>
     </section>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section class="reviews-section section" id="reviews">
+      <div class="section-heading">
+        <span class="eyebrow">CUSTOMER FEEDBACK</span>
+        <h2>Customer Reviews</h2>
+        <p>Real experiences shared by our customers.</p>
+      </div>
+
+      <div class="reviews-summary" id="reviewsSummary">
+        Reviews are loading...
+      </div>
+
+      <div class="reviews-list" id="reviewsList">
+        <p class="reviews-message">Loading approved reviews...</p>
+      </div>
+
+      <div class="review-form-panel">
+        <h3>Write a Review</h3>
+        <p>Share your experience with JAGGERYWORLD.</p>
+
+        <form id="reviewForm">
+          <div class="review-field">
+            <label for="reviewName">Your Name *</label>
+            <input id="reviewName" type="text" maxlength="60"
+              placeholder="Enter your name" required>
+          </div>
+
+          <div class="review-field">
+            <label for="reviewProduct">Select Product *</label>
+            <select id="reviewProduct" required>
+              <option value="">Choose a product</option>
+              <option value="Masale Wala Gud">Masale Wala Gud</option>
+              <option value="Pure Gud">Pure Gud</option>
+              <option value="Pure Shakkar">Pure Shakkar</option>
+            </select>
+          </div>
+
+          <div class="review-field">
+            <label>Your Rating *</label>
+            <div class="star-picker" id="starPicker" aria-label="Select rating">
+              <button type="button" data-rating="1" aria-label="1 star">★</button>
+              <button type="button" data-rating="2" aria-label="2 stars">★</button>
+              <button type="button" data-rating="3" aria-label="3 stars">★</button>
+              <button type="button" data-rating="4" aria-label="4 stars">★</button>
+              <button type="button" data-rating="5" aria-label="5 stars">★</button>
+            </div>
+            <input id="reviewRating" type="hidden" value="0">
+          </div>
+
+          <div class="review-field">
+            <label for="reviewText">Your Review *</label>
+            <textarea id="reviewText" rows="4" maxlength="1000"
+              placeholder="Write about your experience..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-review-button">
+            Submit Review
+          </button>
+
+          <p id="reviewStatus" class="review-status" aria-live="polite"></p>
+          <p class="review-approval-note">
+            Reviews appear publicly after approval by the JAGGERYWORLD team.
+          </p>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
