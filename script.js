@@ -1,17 +1,19 @@
 
 const WHATSAPP_NUMBER = "917455847378";
-const DELIVERY_CHARGE = 20;
-const PRICE_PER_KG = 76;
+const DELIVERY_CHARGE = 5;
+const PRICE_PER_KG = 70;
 
 // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://bnemfejgihjiaezcplcp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_uYpeHoRgfWPjswRc344Nog_EFkR9iXw";
 
+// WEIGHT OPTIONS: 1 KG TO 100 KG
 const weights = Array.from({ length: 100 }, (_, index) => {
   const kg = index + 1;
   return { label: `${kg} KG`, kg };
 });
 
+// PRODUCTS
 const products = [
   {
     id: 1,
@@ -39,15 +41,18 @@ const products = [
 let cart = [];
 let customerLocation = null;
 
+// HTML ELEMENTS
 const productGrid = document.getElementById("productGrid");
 const cartItems = document.getElementById("cartItems");
 
+// MONEY FORMAT
 function money(amount) {
   return "₹" + amount.toLocaleString("en-IN", {
     maximumFractionDigits: 2
   });
 }
 
+// RENDER PRODUCTS
 function renderProducts() {
   productGrid.innerHTML = products.map(product => `
     <article class="product-card">
@@ -86,11 +91,14 @@ function renderProducts() {
   `).join("");
 }
 
+// ADD TO CART
 function addToCart(productId) {
   const product = products.find(item => item.id === productId);
-  const selectedKg = Number(
-    document.getElementById(`weight-${productId}`).value
-  );
+
+  if (!product) return;
+
+  const weightSelect = document.getElementById(`weight-${productId}`);
+  const selectedKg = Number(weightSelect.value);
 
   const existingItem = cart.find(item =>
     item.id === productId && item.kg === selectedKg
@@ -109,12 +117,16 @@ function addToCart(productId) {
   }
 
   renderCart();
+
   document.getElementById("cart").scrollIntoView({
     behavior: "smooth"
   });
 }
 
+// CHANGE QUANTITY
 function changeQuantity(index, amount) {
+  if (!cart[index]) return;
+
   cart[index].quantity += amount;
 
   if (cart[index].quantity <= 0) {
@@ -124,17 +136,22 @@ function changeQuantity(index, amount) {
   renderCart();
 }
 
+// REMOVE ITEM
 function removeItem(index) {
+  if (!cart[index]) return;
+
   cart.splice(index, 1);
   renderCart();
 }
 
+// GET SUBTOTAL
 function getSubtotal() {
   return cart.reduce((sum, item) => {
     return sum + item.price * item.quantity;
   }, 0);
 }
 
+// RENDER CART
 function renderCart() {
   const count = cart.reduce((sum, item) => {
     return sum + item.quantity;
@@ -159,13 +176,17 @@ function renderCart() {
 
         <div class="cart-item-right">
           <strong>${money(item.price * item.quantity)}</strong>
+
           <div>
             <button class="remove-button"
               onclick="changeQuantity(${index}, -1)">−</button>
+
             <strong>${item.quantity}</strong>
+
             <button class="remove-button"
               onclick="changeQuantity(${index}, 1)">+</button>
           </div>
+
           <button class="remove-button"
             onclick="removeItem(${index})">Remove</button>
         </div>
@@ -201,6 +222,7 @@ document.getElementById("locationBtn").addEventListener("click", () => {
         `https://www.google.com/maps?q=${latitude},${longitude}`;
 
       status.textContent = "Location added successfully.";
+
       document.getElementById("locationBtn").textContent =
         "✓ Location Added";
     },
@@ -258,7 +280,10 @@ document.getElementById("orderForm").addEventListener("submit", event => {
   message += `City/Village: ${city}\n`;
   message += `PIN Code: ${pincode}\n`;
 
-  if (landmark) message += `Landmark: ${landmark}\n`;
+  if (landmark) {
+    message += `Landmark: ${landmark}\n`;
+  }
+
   if (customerLocation) {
     message += `Google Maps Location: ${customerLocation}\n`;
   }
@@ -295,6 +320,7 @@ const reviewStatus = document.getElementById("reviewStatus");
 const reviewRatingInput = document.getElementById("reviewRating");
 const starButtons = document.querySelectorAll("#starPicker button");
 
+// SUPABASE HEADERS
 function supabaseHeaders(extra = {}) {
   return {
     apikey: SUPABASE_KEY,
@@ -303,6 +329,7 @@ function supabaseHeaders(extra = {}) {
   };
 }
 
+// SAFE REVIEW TEXT
 function addReviewText(parent, className, text) {
   const element = document.createElement("div");
   element.className = className;
@@ -310,8 +337,11 @@ function addReviewText(parent, className, text) {
   parent.appendChild(element);
 }
 
+// RENDER REVIEWS + HEADER AVERAGE RATING
 function renderReviews(reviews) {
   reviewsList.replaceChildren();
+
+  const headerRating = document.getElementById("headerRating");
 
   if (!reviews.length) {
     addReviewText(
@@ -319,18 +349,69 @@ function renderReviews(reviews) {
       "review-message",
       "No approved reviews yet. Be the first to share your experience!"
     );
+
     reviewsSummary.textContent = "No ratings yet";
+
+    if (headerRating) {
+      headerRating.innerHTML = `
+        <span class="header-rating-stars">☆☆☆☆☆</span>
+        <span>No ratings yet</span>
+      `;
+    }
+
+    return;
+  }
+
+  const validReviews = reviews.filter(review => {
+    const rating = Number(review.rating);
+    return Number.isInteger(rating) && rating >= 1 && rating <= 5;
+  });
+
+  if (!validReviews.length) {
+    reviewsSummary.textContent = "No ratings yet";
+
+    if (headerRating) {
+      headerRating.innerHTML = `
+        <span class="header-rating-stars">☆☆☆☆☆</span>
+        <span>No ratings yet</span>
+      `;
+    }
+
+    addReviewText(
+      reviewsList,
+      "review-message",
+      "No valid approved reviews yet."
+    );
+
     return;
   }
 
   const average =
-    reviews.reduce((sum, review) => sum + review.rating, 0) /
-    reviews.length;
+    validReviews.reduce((sum, review) => {
+      return sum + Number(review.rating);
+    }, 0) / validReviews.length;
 
+  const ratingText = average.toFixed(1);
+  const reviewCount = validReviews.length;
+  const roundedRating = Math.round(average);
+
+  // REVIEWS SECTION SUMMARY
   reviewsSummary.textContent =
-    `★ ${average.toFixed(1)} out of 5 | ${reviews.length} approved review(s)`;
+    `★ ${ratingText} out of 5 | ${reviewCount} approved review(s)`;
 
-  reviews.forEach(review => {
+  // HEADER LIVE RATING
+  if (headerRating) {
+    headerRating.innerHTML = `
+      <span class="header-rating-stars">
+        ${"★".repeat(roundedRating)}${"☆".repeat(5 - roundedRating)}
+      </span>
+      <strong>${ratingText}/5</strong>
+      <span>(${reviewCount} reviews)</span>
+    `;
+  }
+
+  // INDIVIDUAL REVIEW CARDS
+  validReviews.forEach(review => {
     const card = document.createElement("article");
     card.className = "review-card";
 
@@ -339,21 +420,42 @@ function renderReviews(reviews) {
 
     const customerInfo = document.createElement("div");
 
-    addReviewText(customerInfo, "review-customer", review.customer_name);
-    addReviewText(customerInfo, "review-product", review.product_name);
+    addReviewText(
+      customerInfo,
+      "review-customer",
+      review.customer_name
+    );
+
+    addReviewText(
+      customerInfo,
+      "review-product",
+      review.product_name
+    );
 
     const stars = document.createElement("div");
     stars.className = "review-stars";
+
+    const rating = Number(review.rating);
+
     stars.textContent =
-      "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
-    stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
+      "★".repeat(rating) + "☆".repeat(5 - rating);
+
+    stars.setAttribute(
+      "aria-label",
+      `${rating} out of 5 stars`
+    );
 
     top.append(customerInfo, stars);
     card.appendChild(top);
 
-    addReviewText(card, "review-comment", review.review_text);
+    addReviewText(
+      card,
+      "review-comment",
+      review.review_text
+    );
 
     const date = new Date(review.created_at);
+
     if (!Number.isNaN(date.getTime())) {
       addReviewText(
         card,
@@ -366,6 +468,7 @@ function renderReviews(reviews) {
   });
 }
 
+// LOAD APPROVED REVIEWS
 async function loadReviews() {
   try {
     const response = await fetch(
@@ -381,15 +484,29 @@ async function loadReviews() {
     }
 
     const reviews = await response.json();
+
     renderReviews(reviews);
+
   } catch (error) {
     reviewsSummary.textContent = "Reviews are temporarily unavailable.";
+
     reviewsList.replaceChildren();
+
     addReviewText(
       reviewsList,
       "review-message",
       "Unable to load reviews right now. Please try again later."
     );
+
+    const headerRating = document.getElementById("headerRating");
+
+    if (headerRating) {
+      headerRating.innerHTML = `
+        <span class="header-rating-stars">☆☆☆☆☆</span>
+        <span>Rating unavailable</span>
+      `;
+    }
+
     console.error("Reviews loading error:", error);
   }
 }
@@ -398,6 +515,7 @@ async function loadReviews() {
 starButtons.forEach(button => {
   button.addEventListener("click", () => {
     const rating = Number(button.dataset.rating);
+
     reviewRatingInput.value = rating;
 
     starButtons.forEach(star => {
@@ -415,24 +533,30 @@ reviewForm.addEventListener("submit", async event => {
 
   const customerName =
     document.getElementById("reviewName").value.trim();
+
   const productName =
     document.getElementById("reviewProduct").value;
+
   const rating = Number(reviewRatingInput.value);
+
   const reviewText =
     document.getElementById("reviewText").value.trim();
 
   if (!customerName || !productName || !reviewText) {
-    reviewStatus.textContent = "Please complete all review fields.";
+    reviewStatus.textContent =
+      "Please complete all review fields.";
     return;
   }
 
   if (rating < 1 || rating > 5) {
-    reviewStatus.textContent = "Please select a star rating.";
+    reviewStatus.textContent =
+      "Please select a star rating.";
     return;
   }
 
   if (customerName.length > 60 || reviewText.length > 1000) {
-    reviewStatus.textContent = "Please shorten your review.";
+    reviewStatus.textContent =
+      "Please shorten your review.";
     return;
   }
 
@@ -448,10 +572,12 @@ reviewForm.addEventListener("submit", async event => {
       `${SUPABASE_URL}/rest/v1/customer_reviews`,
       {
         method: "POST",
+
         headers: supabaseHeaders({
           "Content-Type": "application/json",
           Prefer: "return=minimal"
         }),
+
         body: JSON.stringify({
           customer_name: customerName,
           product_name: productName,
@@ -464,27 +590,45 @@ reviewForm.addEventListener("submit", async event => {
 
     if (!response.ok) {
       const errorDetails = await response.text();
-      console.error("Supabase submission error:", errorDetails);
+
+      console.error(
+        "Supabase submission error:",
+        errorDetails
+      );
+
       throw new Error("Review could not be submitted.");
     }
 
     reviewForm.reset();
+
     reviewRatingInput.value = "0";
-    starButtons.forEach(star => star.classList.remove("active"));
+
+    starButtons.forEach(star => {
+      star.classList.remove("active");
+    });
 
     reviewStatus.textContent =
       "Thank you! Your review has been submitted and is waiting for approval.";
+
   } catch (error) {
     reviewStatus.textContent =
       "Sorry, review submission failed. Please try again.";
+
     console.error("Review submission error:", error);
+
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Submit Review";
   }
 });
 
+// ======================================
 // INITIALIZE WEBSITE
+// ======================================
+
 renderProducts();
 renderCart();
 loadReviews();
+
+// Refresh approved reviews every 60 seconds
+setInterval(loadReviews, 60000);
