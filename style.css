@@ -885,3 +885,26 @@ a {
     padding: 17px;
   }
 }
+
+/* INSTAGRAM FOLLOW */
+.instagram-follow {
+  display: inline-block;
+  margin: 18px 0;
+  padding: 12px 24px;
+  background: var(--green);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--gold);
+  transition: 0.3s ease;
+}
+
+.instagram-follow:hover {
+  background: var(--gold);
+  color: var(--green);
+}
+
+.footer-bottom {
+  margin-top: 20px;
+}
