@@ -27,7 +27,6 @@
         <strong>JAGGERYWORLD</strong>
         <small>Sweetness You Can Trust.</small>
 
-        <!-- LIVE CUSTOMER RATING -->
         <div class="header-rating" id="headerRating">
           <span class="header-rating-stars">☆☆☆☆☆</span>
           <span>No ratings yet</span>
@@ -42,13 +41,17 @@
   </header>
 
   <main>
+
     <section class="hero">
       <div class="hero-content">
         <span class="eyebrow">THE TASTE OF TRADITION</span>
         <h1>Bring Home<br><em>Natural Sweetness.</em></h1>
         <p>Discover the traditional taste of Gud and Shakkar, made for your everyday moments.</p>
-        <a href="#collection" class="gold-button">Explore Collection <span>→</span></a>
+        <a href="#collection" class="gold-button">
+          Explore Collection <span>→</span>
+        </a>
       </div>
+
       <div class="hero-decoration">
         <div class="hero-circle">
           <span>J</span>
@@ -85,10 +88,24 @@
         </div>
 
         <div class="bill">
-          <div><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
-          <div><span>Delivery + Packaging</span><strong>₹5</strong></div>
-          <div class="grand-total"><span>Total Amount</span><strong id="total">₹0</strong></div>
-          <p class="bill-note">₹5 delivery and packaging charge applies once per order.</p>
+          <div>
+            <span>Subtotal</span>
+            <strong id="subtotal">₹0</strong>
+          </div>
+
+          <div>
+            <span>Delivery + Packaging</span>
+            <strong>₹5</strong>
+          </div>
+
+          <div class="grand-total">
+            <span>Total Amount</span>
+            <strong id="total">₹0</strong>
+          </div>
+
+          <p class="bill-note">
+            ₹5 delivery and packaging charge applies once per order.
+          </p>
         </div>
       </div>
     </section>
@@ -102,65 +119,89 @@
 
       <div class="checkout-panel">
         <form id="orderForm">
+
           <div class="form-grid">
+
             <div class="field full">
               <label for="customerName">Full Name *</label>
-              <input id="customerName" type="text" placeholder="Enter your full name" required>
+              <input id="customerName" type="text"
+                placeholder="Enter your full name" required>
             </div>
 
             <div class="field">
               <label for="phone">Mobile Number *</label>
-              <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
+              <input id="phone" type="tel"
+                inputmode="numeric" maxlength="10"
+                placeholder="10-digit mobile number" required>
             </div>
 
             <div class="field">
               <label for="pincode">PIN Code *</label>
-              <input id="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" required>
+              <input id="pincode" type="text"
+                inputmode="numeric" maxlength="6"
+                placeholder="6-digit PIN code" required>
             </div>
 
             <div class="field full">
               <label for="address">Complete Address *</label>
-              <textarea id="address" rows="3" placeholder="House number, street, area..." required></textarea>
+              <textarea id="address" rows="3"
+                placeholder="House number, street, area..." required></textarea>
             </div>
 
             <div class="field">
               <label for="city">City / Village *</label>
-              <input id="city" type="text" placeholder="City or village" required>
+              <input id="city" type="text"
+                placeholder="City or village" required>
             </div>
 
             <div class="field">
               <label for="landmark">Landmark (Optional)</label>
-              <input id="landmark" type="text" placeholder="Nearby landmark">
+              <input id="landmark" type="text"
+                placeholder="Nearby landmark">
             </div>
+
           </div>
 
           <div class="location-box">
             <div>
               <strong>Share delivery location</strong>
-              <p id="locationStatus">Optional: share your location to help with delivery.</p>
+              <p id="locationStatus">
+                Optional: share your location to help with delivery.
+              </p>
             </div>
-            <button type="button" class="outline-button" id="locationBtn">◎ Share Location</button>
+
+            <button type="button" class="outline-button" id="locationBtn">
+              ◎ Share Location
+            </button>
           </div>
 
           <div class="payment-box">
             <span class="payment-icon">₹</span>
+
             <div>
               <strong>Cash on Delivery</strong>
               <p>Pay when your order is delivered.</p>
             </div>
+
             <span class="cod-tag">COD</span>
           </div>
 
           <button type="submit" class="place-order">
             Place Order on WhatsApp <span>→</span>
           </button>
-          <p class="secure-note">Your order details will open in WhatsApp for confirmation.</p>
+
+          <p class="secure-note">
+            Your order details will open in WhatsApp for confirmation.
+          </p>
+
         </form>
       </div>
     </section>
 
     <!-- CUSTOMER REVIEWS SECTION -->
+
     <section class="reviews-section section" id="reviews">
+
       <div class="section-heading">
         <span class="eyebrow">CUSTOMER FEEDBACK</span>
         <h2>Customer Reviews</h2>
@@ -180,6 +221,7 @@
         <p>Share your experience with JAGGERYWORLD.</p>
 
         <form id="reviewForm">
+
           <div class="review-field">
             <label for="reviewName">Your Name *</label>
             <input id="reviewName" type="text" maxlength="60"
@@ -188,6 +230,7 @@
 
           <div class="review-field">
             <label for="reviewProduct">Select Product *</label>
+
             <select id="reviewProduct" required>
               <option value="">Choose a product</option>
               <option value="Masale Wala Gud">Masale Wala Gud</option>
@@ -198,13 +241,18 @@
 
           <div class="review-field">
             <label>Your Rating *</label>
-            <div class="star-picker" id="starPicker" aria-label="Select rating">
+
+            <div class="star-picker" id="starPicker"
+              aria-label="Select rating">
+
               <button type="button" data-rating="1" aria-label="1 star">★</button>
               <button type="button" data-rating="2" aria-label="2 stars">★</button>
               <button type="button" data-rating="3" aria-label="3 stars">★</button>
               <button type="button" data-rating="4" aria-label="4 stars">★</button>
               <button type="button" data-rating="5" aria-label="5 stars">★</button>
+
             </div>
+
             <input id="reviewRating" type="hidden" value="0">
           </div>
 
@@ -219,22 +267,66 @@
           </button>
 
           <p id="reviewStatus" class="review-status" aria-live="polite"></p>
+
           <p class="review-approval-note">
             Reviews appear publicly after approval by the JAGGERYWORLD team.
           </p>
+
         </form>
       </div>
+
     </section>
 
   </main>
 
+  <!-- FOOTER WITH INSTAGRAM -->
+
   <footer class="footer">
+
     <div class="footer-brand">JAGGERYWORLD</div>
+
     <p>Sweetness You Can Trust.</p>
-    <p class="footer-small">Traditional Gud & Shakkar</p>
-    <div class="footer-bottom">© 2026 JAGGERYWORLD. All rights reserved.</div>
+    <p class="footer-small">Traditional Gud &amp; Shakkar</p>
+
+    <a
+      href="https://www.instagram.com/jaggeryworld06/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="instagram-follow"
+      aria-label="Follow JAGGERYWORLD on Instagram">
+
+      <span class="instagram-icon">◎</span>
+
+      <span>
+        <strong>Follow JAGGERYWORLD</strong>
+        <small>@jaggeryworld06</small>
+      </span>
+
+      <span class="instagram-arrow">↗</span>
+
+    </a>
+
+    <div class="footer-bottom">
+      © 2026 JAGGERYWORLD. All rights reserved.
+    </div>
+
   </footer>
 
+  <!-- FLOATING INSTAGRAM BUTTON -->
+
+  <a
+    href="https://www.instagram.com/jaggeryworld06/"
+    class="instagram-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Visit JAGGERYWORLD Instagram"
+    title="Follow us on Instagram">
+
+    ◎
+
+  </a>
+
   <script src="script.js"></script>
+
 </body>
 </html>
