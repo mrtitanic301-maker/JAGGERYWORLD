@@ -1,7 +1,7 @@
 
 const WHATSAPP_NUMBER = "917455847378";
-const DELIVERY_CHARGE = 5;
-const PRICE_PER_KG = 70;
+const DELIVERY_CHARGE = 7;
+const PRICE_PER_KG = 74;
 
 // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://bnemfejgihjiaezcplcp.supabase.co";
